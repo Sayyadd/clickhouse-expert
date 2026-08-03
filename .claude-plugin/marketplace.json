@@ -1,0 +1,17 @@
+{
+  "name": "clickhouse-expert",
+  "owner": {
+    "name": "Sayyadd",
+    "url": "https://github.com/Sayyadd"
+  },
+  "description": "Marketplace for the ClickHouse Expert Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "clickhouse-expert",
+      "source": "./",
+      "description": "Comprehensive ClickHouse expert agent with deep skills covering schema design, query optimization, ingestion, replication, operations, security, and more — built from the official ClickHouse documentation.",
+      "category": "database",
+      "tags": ["clickhouse", "olap", "sql", "analytics"]
+    }
+  ]
+}

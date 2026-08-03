@@ -1,0 +1,13 @@
+{
+  "name": "clickhouse-expert",
+  "displayName": "ClickHouse Expert",
+  "version": "1.0.0",
+  "description": "Comprehensive ClickHouse expert agent with deep skills covering schema design, query optimization, ingestion, replication, operations, security, and more — built from the official ClickHouse documentation.",
+  "author": {
+    "name": "Sayyadd",
+    "url": "https://github.com/Sayyadd"
+  },
+  "repository": "https://github.com/Sayyadd/clickhouse-expert",
+  "license": "MIT",
+  "keywords": ["clickhouse", "database", "olap", "sql", "analytics", "data-engineering"]
+}
