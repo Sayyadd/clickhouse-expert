@@ -15,7 +15,7 @@ Contents:
 
 ## 1. Python - clickhouse-connect
 
-Package: **`clickhouse-connect`** (docs version 1.6.0). Uses the **HTTP interface**: ports 8123 (plain) and
+Package: **`clickhouse-connect`**. Uses the **HTTP interface**: ports 8123 (plain) and
 8443 (TLS) - not the native TCP protocol. Supports Python 3.10-3.14; SQLAlchemy 1.4.40+; Pandas 2.x/3.x;
 Polars 1.0+. Optional Cython extensions with a pure-Python fallback. The docs explicitly note this project is
 **distinct from the older `clickhouse-driver` package** (no current docs page documents clickhouse-driver's
@@ -117,7 +117,7 @@ Two orthogonal choices give four modes:
   ORM and standard tooling. `sql.Open` DSN formats: `clickhouse://host:9000` and `http://host:8123`.
 - Transport: **TCP (9000 / 9440)** for speed, or **HTTP (8123 / 8443)** when infrastructure requires proxying.
 
-Version compatibility: client v2.41+ requires **Go 1.21+**; supports ClickHouse versions within 2 years of the
+Version compatibility: clickhouse-go v2.41–2.42 requires **Go 1.21+**, v2.43+ requires **Go 1.24+**; supports ClickHouse versions within 2 years of the
 client release (LTS versions actively tested).
 
 Project bootstrap:

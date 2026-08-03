@@ -165,7 +165,7 @@ ALTER TABLE tab MATERIALIZE TTL;   -- re-evaluate TTL for existing data
 ```
 
 - Never use non-deterministic functions (`now()`, `rand()`) in TTL expressions — they are "re-evaluated on every merge, leading to unpredictable deletion behavior."
-- TTL moves to disk/volume are not supported in ClickHouse Cloud. Full TTL grammar lives in the `clickhouse-expert:schema-design` skill (`references/ttl-codecs.md` there).
+- TTL moves to disk/volume are not supported in ClickHouse Cloud. Full TTL grammar lives in the `clickhouse-expert:schema-design` skill (its TTL/codecs reference).
 
 ## Deduplication after the fact
 

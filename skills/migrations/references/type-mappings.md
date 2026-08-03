@@ -69,7 +69,8 @@ From the BigQuery migration guide:
 | BigQuery | ClickHouse |
 |---|---|
 | ARRAY | Array(t) |
-| NUMERIC / BIGNUMERIC | Decimal(P, S), Decimal32(S), Decimal64(S), Decimal128(S), Decimal256(S) |
+| NUMERIC | Decimal(P, S), Decimal32(S), Decimal64(S), Decimal128(S) |
+| BIGNUMERIC | Decimal256(S) |
 | BOOL | Bool |
 | BYTES | FixedString |
 | DATE | Date32 |

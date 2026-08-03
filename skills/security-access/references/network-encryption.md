@@ -334,7 +334,7 @@ Notes:
 
 ### Data masking approaches (masking results, not logs)
 
-1. **Masking policies (ClickHouse Cloud, v25.12+)** — native dynamic masking at query
+1. **Masking policies (ClickHouse Cloud only)** — native dynamic masking at query
    time:
 
 ```sql

@@ -190,9 +190,8 @@ redaction: `query_masking_rules` (RE2 `regexp` + `replace`).
 </prometheus>
 ```
 
-Note: docs also list `histograms` and `dimensional_metrics` elements, but the full 8-element XML
-block is partially unverified in the notes (SERP-derived) — verify against
-https://clickhouse.com/docs/interfaces/prometheus before shipping. Handler-based config supports
+Docs also document `histograms` and `dimensional_metrics` elements (both default `true`) —
+see https://clickhouse.com/docs/interfaces/prometheus. Handler-based config supports
 `expose_metrics`, `remote_write`, `remote_read` (TimeSeries tables) on different URL paths.
 Graphite export is also available. Warning from docs: direct system-table polling "prevents
 instances from idling and impacts cost optimization."

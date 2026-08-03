@@ -27,7 +27,7 @@ Three rules that govern every engine in this family:
 
 ### Reading merge-logic tables: FINAL and its alternatives
 
-`SELECT ... FROM t FINAL` fully merges data at query time (works on Replacing/Summing/Aggregating/Collapsing/VersionedCollapsing). Cost: "requires additional compute and memory resources because the processing that normally would occur at merge time must occur in memory"; may read extra primary key columns; PREWHERE is not applied when filters skip key columns; **projections are not used with FINAL**. Cheaper alternatives:
+`SELECT ... FROM t FINAL` fully merges data at query time (works on Replacing/Summing/Aggregating/Collapsing/VersionedCollapsing). Cost: "requires additional compute and memory resources because the processing that normally would occur at merge time must occur in memory"; may read extra primary key columns; PREWHERE is not applied when filters skip key columns. (Whether projections apply to `FINAL` queries is not stated in current docs — verify with `EXPLAIN` on your version.) Cheaper alternatives:
 
 ```sql
 -- argMax over the version column (no FINAL)
@@ -199,7 +199,7 @@ CREATE TABLE table_name
 ORDER BY u64;
 ```
 
-- `minmax` — ranges over loosely-sorted columns; `set(max_rows)` — low cardinality within granule blocks; `bloom_filter([fp_rate])` (default 0.025) — equality/IN on high-cardinality sparse values. `text` index is GA as of v26.2 (replaces deprecated `ngrambf_v1`/`tokenbf_v1` for full-text search).
+- `minmax` — ranges over loosely-sorted columns; `set(max_rows)` — low cardinality within granule blocks; `bloom_filter([fp_rate])` (default 0.025) — equality/IN on high-cardinality sparse values. `text` index is GA as of v26.2 (replaces deprecated `ngrambf_v1`/`tokenbf_v1` for full-text search); a `vector_similarity` index for vector search also exists (see official docs for parameters).
 - Plan a skip index only when there is "a strong correlation between the primary key and the targeted, non-primary column/expression", or the value is rare in the data (e.g. error codes). They can be added later via `ALTER TABLE ... ADD INDEX` + `MATERIALIZE INDEX` (a mutation), so do not over-index up front.
 
 ```sql
@@ -218,7 +218,7 @@ ENGINE = MergeTree
 ORDER BY (postcode1, postcode2);
 ```
 
-- Projections = hidden per-part sub-tables giving an alternative sort order or pre-aggregation; the optimizer picks them automatically. Cost: data written twice, extra storage. Documented limitations: not used with `FINAL`; lightweight updates/deletes unsupported on tables with projections; no `JOIN` in the definition; "for complex aggregations, materialized views remain more effective". Since v25.5 an index-only form (`SELECT _part_offset ORDER BY col`) avoids duplicating column data.
+- Projections = hidden per-part sub-tables giving an alternative sort order or pre-aggregation; the optimizer picks them automatically. Cost: data written twice, extra storage. Documented limitations: lightweight updates/deletes unsupported on tables with projections; no `JOIN` and (per current docs) no `WHERE` filter in the definition; "for complex aggregations, materialized views remain more effective". Projection use with `FINAL` is not stated in current docs — verify with `EXPLAIN indexes = 1` on your version. Since v25.5 an index-only form (`SELECT _part_offset ORDER BY col`) avoids duplicating column data.
 - Effectiveness testing, `GRANULARITY` tuning, and `EXPLAIN indexes=1` analysis: use the `clickhouse-expert:query-optimization` skill.
 
 ## Worked example

@@ -63,7 +63,7 @@ Rounding (`toStartOf*`): `toStartOfYear/Quarter/Month/Week/Day` return Date/Date
 `toLastDayOfMonth`, `toLastDayOfWeek` also exist. The generalized form:
 
 ```sql
-toStartOfInterval(time, INTERVAL 4 HOUR)                 -- aliases: time_bucket, date_bin
+toStartOfInterval(time, INTERVAL 4 HOUR)                 -- emulates time_bucket()/date_bin()
 toStartOfInterval(time, INTERVAL 1 MINUTE, origin_ts)    -- align buckets to a custom origin
 toStartOfInterval(timestamp, toIntervalMillisecond(100)) -- 100 ms buckets
 ```

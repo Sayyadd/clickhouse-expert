@@ -207,7 +207,7 @@ Before 24.7 all settings except `mode`, `after_processing`, `keeper_path` need t
 
 | Setting | Default | Description |
 |---|---|---|
-| `mode` | required since 24.6 (`ordered` is the default mode from 24.6+) | `ordered`: lexicographic; files sorting before the max processed name are ignored; minimal Keeper state. `unordered`: full processed set tracked in ZooKeeper. |
+| `mode` | required since 24.6 (`ordered` was the default before 24.6; from 24.6 it must be set explicitly) | `ordered`: lexicographic; files sorting before the max processed name are ignored; minimal Keeper state. `unordered`: full processed set tracked in ZooKeeper. |
 | `after_processing` | `keep` | `keep` / `delete` / `move` / `tag`. `move` needs `after_processing_move_prefix` (same bucket) or `after_processing_move_uri` + `after_processing_move_access_key_id` + `after_processing_move_secret_access_key` (other bucket), plus `after_processing_move_preserve_path`. `tag` needs `after_processing_tag_key`/`after_processing_tag_value`. Retries: `after_processing_retries` (10). |
 | `keeper_path` | `/` | Keeper metadata path; macros such as `{database}` supported |
 | `loading_retries` | `10` | Retry attempts for failed files |

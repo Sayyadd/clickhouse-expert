@@ -148,8 +148,8 @@ extractKeyValuePairs('name:neymar, age:31 team:psg')
 -- extractKeyValuePairsWithEscaping variant
 ```
 
-For aggregating Map columns across rows see the `-Map` combinator
-(`references/aggregates-combinators.md`).
+For aggregating Map columns across rows see the `-Map` combinator, covered in this
+skill's aggregates and combinators deep-dive (listed in SKILL.md).
 
 ## 9. Tuple functions
 

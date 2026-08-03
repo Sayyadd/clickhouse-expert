@@ -184,6 +184,7 @@ Default compression: "ClickHouse applies lz4 compression in the self-managed ver
 | `LZ4` | fast lossless; the self-managed default |
 | `LZ4HC[(level)]` | high-compression LZ4; levels [1,12], default 9, recommended [4,9] |
 | `ZSTD[(level)]` | levels [1,22], default 1; best compression ratios |
+| `ZXC[(level)]` | newer general-purpose codec; levels [1,7], default 3 |
 | `ZSTD_QAT` | listed as obsolete |
 | `DEFLATE_QPL` | listed as obsolete |
 

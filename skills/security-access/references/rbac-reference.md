@@ -258,7 +258,7 @@ New tables automatically inherit parent grants.
 Source filter grants (v25.8+), regex over URIs:
 
 ```sql
-GRANT READ ON S3('s3://foo/.*') TO john
+GRANT READ ON S3('s3://foo/.*') TO john  -- requires server setting access_control_improvements.enable_read_write_grants
 ```
 
 Partial revokes of filtered grants are prohibited — revoke entirely and re-grant with

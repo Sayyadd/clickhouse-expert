@@ -35,7 +35,7 @@ Clauses after `ENGINE = MergeTree()`:
 - **PARTITION BY** (optional) — "In most cases, you don't need a partition key, and if you do need to partition, generally you do not need a partition key more granular than by month." `toYYYYMM(date)` produces `YYYYMM`-named partitions.
 - **PRIMARY KEY** (optional) — only if it differs from the sorting key; **must be a prefix of the sorting key**.
 - **SAMPLE BY** (optional) — must be contained in the primary key and result in an unsigned integer, e.g. `SAMPLE BY intHash32(UserID) ORDER BY (CounterID, EventDate, intHash32(UserID))`.
-- **TTL** (optional) — rules for row storage duration and parts movement (see `ttl-codecs.md`).
+- **TTL** (optional) — rules for row storage duration and parts movement (covered in this skill's TTL and codecs deep-dive, listed in SKILL.md).
 - **SETTINGS** — engine-level settings.
 
 Key MergeTree settings (from the settings reference; verify on your server via `system.merge_tree_settings` for any load-bearing value):
@@ -253,7 +253,7 @@ Requires columns: metric name (`String`), time (`DateTime`), value (`Float64`), 
 
 `SELECT ... FROM t FINAL` — "ClickHouse fully merges the data before returning the result." Applies to Replacing/Summing/Aggregating/Collapsing/VersionedCollapsing.
 
-Costs (documented): merging happens during query execution; may read additional primary key columns; needs extra CPU + memory; with filters not on key columns, PREWHERE is not applied; **projections are not used with FINAL**.
+Costs (documented): merging happens during query execution; may read additional primary key columns; needs extra CPU + memory; with filters not on key columns, PREWHERE is not applied. (Projection use with FINAL is not stated in current docs — verify with EXPLAIN on your version.)
 
 Settings:
 

@@ -64,7 +64,7 @@ headings (details not captured in the research notes).
 ```sql
 toStartOfInterval(value, INTERVAL x unit[, time_zone])
 toStartOfInterval(value, INTERVAL x unit[, origin[, time_zone]])   -- align to origin (v24.12 docs)
--- aliases: time_bucket, date_bin
+-- emulates TimescaleDB time_bucket() / PostgreSQL date_bin()
 ```
 
 Generalizes the toStartOf* family: `toStartOfInterval(t, INTERVAL 1 YEAR)` ==

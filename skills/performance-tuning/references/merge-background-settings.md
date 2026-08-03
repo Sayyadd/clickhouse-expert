@@ -131,7 +131,7 @@ For insert batching strategy and async inserts in depth, use the `clickhouse-exp
 | `mark_cache_policy` | String | `SLRU` | No |
 | `mark_cache_size_ratio` | Double | `0.5` | No |
 | `mark_cache_prewarm_ratio` | Double | `0.95` | No |
-| `uncompressed_cache_size` | UInt64 | not confirmed — check `system.server_settings` | — |
+| `uncompressed_cache_size` | UInt64 | 0 (disabled) | used only when `use_uncompressed_cache = 1` |
 
 - `mark_cache_size`: "Maximum size of cache for marks (index of MergeTree family of tables)."
 - `mark_cache_size_ratio`: "The size of the protected queue (in case of SLRU policy) in the mark cache relative to the cache's total size."

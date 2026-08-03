@@ -139,7 +139,7 @@ Column-level grant, wildcards, source filters:
 GRANT SELECT(x,y) ON db.table TO john;      -- other columns invisible to john
 GRANT SELECT ON db.* TO john;               -- all tables in db
 GRANT SELECT ON db.my_tables* TO john;      -- prefix wildcard, v24.10+
-GRANT READ ON S3('s3://foo/.*') TO john;    -- source filter grant, v25.8+
+GRANT READ ON S3('s3://foo/.*') TO john;    -- source filter grant, v25.8+ (needs access_control_improvements.enable_read_write_grants)
 ```
 
 New tables automatically inherit parent wildcard grants. Partial revokes of filtered

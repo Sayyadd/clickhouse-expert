@@ -16,9 +16,10 @@ Thrown when an INSERT would exceed limits on ACTIVE parts. Exception message inc
 
 Documented root causes: frequent small synchronous inserts; a high-cardinality partitioning key;
 inserts spanning many partition values; resource constraints starving background merges.
-Governing MergeTree settings: `parts_to_throw_insert` (per-partition active parts limit),
-`max_parts_in_total` (table-wide) — defaults not stated in the fetched docs; a search snippet
-claims 300 for `parts_to_throw_insert` but that is unverified — check the values on your version.
+Governing MergeTree settings: `parts_to_throw_insert` (per-partition active parts limit,
+default 3000) and `max_parts_in_total` (table-wide, default 100000) per the merge-tree
+settings reference; ClickHouse Cloud lowers `max_parts_in_total` to 10000. Confirm on your
+version with `SELECT name, value FROM system.merge_tree_settings WHERE name LIKE '%parts%'`.
 
 Step 1 — find the hot partitions:
 

@@ -288,7 +288,8 @@ Pitfall: ALTER waits for running SELECTs and blocks new queries on the table whi
 - Query parameters — typed, injection-safe: `{name: Type}` in the query;
   set via `SET param_name = value`, `--param_name=` in clickhouse-client, or
   `param_name=` in the HTTP URL. `{t:Identifier}` substitutes table/column names.
-  Limited DDL support (works in CREATE TABLE, not ALTER TABLE); cannot substitute arbitrary SQL
+  Per docs, parameters are not general text substitutions and cannot be used in arbitrary
+  places (DDL support is limited — verify on your version); cannot substitute arbitrary SQL
   fragments.
 
 ```sql
@@ -297,7 +298,8 @@ SELECT * FROM events WHERE user_id = {user_id: UInt64} AND event_date >= {start_
 ```
 
 - INSERT parsing: statement by the full parser, data by the fast stream parser; only the first
-  `max_query_size` bytes (default 1 MB) are parsed in RAM.
+  `max_query_size` bytes are parsed in RAM (docs say "by default, 1 MB"; shipped default is
+  often 262144 — check `system.settings`).
 
 ## Common pitfalls (documented)
 

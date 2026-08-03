@@ -15,7 +15,7 @@ Contents:
 Five ways to specify the target in `ALTER TABLE ... PARTITION` commands:
 
 1. Partition value from `system.parts.partition`: `PARTITION 201901`
-2. The `ALL` keyword (only for `DROP` / `DETACH` / `ATTACH`): `PARTITION ALL`
+2. The `ALL` keyword (only for `DROP` / `DETACH` / `ATTACH` / `ATTACH ... FROM`): `PARTITION ALL`
 3. Tuple matching the partitioning key expression: `PARTITION tuple(toYYYYMM(toDate('2019-01-25')))`
 4. Partition ID string: `PARTITION ID '201901'`
 5. Part name (for `ATTACH PART` / `DROP DETACHED PART`), from `system.detached_parts`: `PART '201901_1_1_0'`

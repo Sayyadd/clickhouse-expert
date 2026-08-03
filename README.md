@@ -44,7 +44,7 @@ claude --plugin-dir ./clickhouse-expert
 | `materialized-views` | Incremental MV semantics and pitfalls, AggregatingMergeTree patterns, refreshable MVs |
 | `dictionaries-udfs` | Dictionary layouts/sources/lifetimes, dictGet family, dictionaries as JOIN replacement, SQL and executable UDFs |
 | `replication-sharding` | ReplicatedMergeTree, ClickHouse Keeper, cluster XML, Distributed engine, ON CLUSTER DDL, parallel replicas |
-| `operations-monitoring` | Config system, system tables catalog, Prometheus//dashboard, troubleshooting playbooks, storage policies |
+| `operations-monitoring` | Config system, system tables catalog, Prometheus and /dashboard endpoints, troubleshooting playbooks, storage policies |
 | `performance-tuning` | Memory limits and overcommit, spill-to-disk, background pools and merges, caches, concurrency, OS tips |
 | `security-access` | RBAC (users/roles/grants), row policies, quotas, settings profiles, LDAP/Kerberos/TLS, encryption at rest |
 | `backup-restore` | BACKUP/RESTORE grammar, destinations (Disk/S3/Azure), incremental backups, monitoring, replicated-table caveats |

@@ -233,7 +233,7 @@ Each server needs a unique name. Parameters:
 | `verification_cooldown` | Auth caching period in seconds; `0` disables caching |
 | `enable_tls` | `yes` (LDAPS), `no` (plain), `starttls` (legacy StartTLS) |
 | `tls_minimum_protocol_version` | Default `tls1.2` |
-| `tls_require_cert` | `never`, `allow`, `try`, `demand` |
+| `tls_require_cert` | `never`, `allow`, `try`, `demand` (default `demand`) |
 | `tls_cert_file`, `tls_key_file`, `tls_ca_cert_file`, `tls_ca_cert_dir` | TLS material |
 | `tls_cipher_suite` | OpenSSL notation |
 | `follow_referrals` | Boolean |
@@ -266,7 +266,7 @@ Undefined users authenticate against LDAP with no local definition. Configured i
 `<user_directories>` of config.xml. Parameters: `server` (referenced LDAP server name,
 **mandatory**) and `roles` (locally defined roles assigned to all LDAP users).
 
-`<role_mapping>` subsection for dynamic role assignment from LDAP search results:
+`<role_mapping>` subsection for dynamic role assignment from LDAP search results (search `scope` defaults to `subtree`):
 
 | Parameter | Detail |
 |---|---|

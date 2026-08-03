@@ -99,7 +99,7 @@ ORDER BY active_parts DESC;
 | Cache | Server setting | Documented default | Notes |
 |---|---|---|---|
 | Mark cache | `mark_cache_size` | `5368709120` (5 GiB), changeable at runtime | marks (index) of MergeTree tables. `mark_cache_policy` = `SLRU`, `mark_cache_size_ratio` = `0.5` (protected queue share), `mark_cache_prewarm_ratio` = `0.95`. On <16 GB hosts reduce to a 500 MB minimum. |
-| Uncompressed cache | `uncompressed_cache_size` | default not confirmed in fetched docs — check `system.server_settings` | cache of uncompressed MergeTree blocks; used only when session setting `use_uncompressed_cache = 1` (default `0`). |
+| Uncompressed cache | `uncompressed_cache_size` | `0` (disabled) | cache of uncompressed MergeTree blocks; used only when session setting `use_uncompressed_cache = 1` (default `0`). |
 | Query cache | `query_cache` section | `max_size_in_bytes` 1 GiB, `max_entries` 1024, `max_entry_size_in_bytes` 1 MiB, `max_entry_size_in_rows` 30M | takes effect immediately; uses DRAM — shrink on memory-constrained hosts. Per-query opt-in via `use_query_cache`. |
 | Query condition cache | `query_condition_cache_size` | 100 MB ("approximately 838 million entries or 6.8 trillion rows for a single column") | one bit per (filter condition, granule); opt-in per session/query via `use_query_condition_cache`; requires `enable_analyzer` (default since 24.3); not persisted across restarts. |
 

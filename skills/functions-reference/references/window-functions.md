@@ -2,6 +2,16 @@
 
 ClickHouse implements standard SQL window-function grammar with broad support.
 
+Contents:
+
+- Supported features
+- Limitations vs standard SQL (documented)
+- OVER clause syntax
+- Frames
+- Function table
+- Examples
+- Migrating from deprecated block-scoped functions
+
 ## Supported features
 
 - Ad-hoc window specifications: `count(*) OVER (PARTITION BY id ORDER BY time DESC)`
